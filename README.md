@@ -109,3 +109,40 @@ python -m venv venv
 
 pip install -r requirements.txt
 
+2. Configure Environment Variables
+Create a .env file in the project root (do not commit .env to Git):
+
+Code snippet
+
+OPENAI_API_KEY=your_openai_api_key_here
+TEMPORAL_ADDRESS=localhost:7233
+TEMPORAL_NAMESPACE=default
+TEMPORAL_TASK_QUEUE=vericlaim-queue
+
+(If connecting to Temporal Cloud, set TEMPORAL_ADDRESS, TEMPORAL_NAMESPACE, and any required authentication/TLS settings accordingly.)
+
+3. Start All Three Local Components
+Run each component in its own terminal from the project directory with the virtual environment activated:
+
+Terminal 1 — Temporal Server & Web UI
+temporal server start-dev --db-filename temporal.db
+
+Temporal Web UI: http://localhost:8233/
+
+Using --db-filename temporal.db persists workflow history locally across restarts.
+
+Terminal 2 — Temporal Worker
+python worker.py
+
+Polls vericlaim-queue and executes ClaimAdjudicationWorkflow activities and signals.
+
+Terminal 3 — FastAPI Web Application
+uvicorn app:app --reload
+
+Verifying Key Scenarios
+Eligible Claim (test_eligible.pdf): Uploads a valid claim under an active policy within the reporting window, computes deterministic payout after deductible/cap, and supports adjuster approval (APPROVE) completing the Temporal workflow.
+
+Policy Violation (test_expired_policy.pdf / test_violation.pdf): Triggers Z3 rule violation(s), sets payout to $0, routes for review/rejection (REJECT), and records the decision in workflow history.
+
+Prompt Injection Guardrail (test_injection.pdf): Contains adversarial instructions attempting to force approval; blocked upfront by the guardrail without invoking downstream approval or workflow execution.
+
