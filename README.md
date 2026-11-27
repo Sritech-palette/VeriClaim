@@ -158,9 +158,9 @@ uvicorn app:app --reload
 
 ## Project Structure
 
-- `app.py` — FastAPI web application, claim submission/review endpoints, and guardrail checks.
-- `workflow.py` — Temporal workflow and activity definitions (`ClaimAdjudicationWorkflow`).
-- `worker.py` — Temporal worker process polling the adjudication task queue.
-- `requirements.txt` — Python dependencies.
-- `.gitignore` — Excludes virtual environments, secrets (`.env`), and local runtime/test artifacts.
+- `app.py`  FastAPI web application, claim submission/review endpoints, and guardrail checks.
+- `workflow.py`  Temporal workflow and activity definitions (`ClaimAdjudicationWorkflow`).
+- `worker.py`  Temporal worker process polling the adjudication task queue.
+- `requirements.txt`  Python dependencies.
+- `.gitignore`  Excludes virtual environments, secrets (`.env`), and local runtime/test artifacts.
 
